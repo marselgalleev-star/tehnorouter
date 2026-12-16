@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТехноРоутер - Инструкция по OpenCode</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0a0a0f; --bg-sec: #12121a; --card: #1a1a24; --border: #2a2a3a; --fg: #e8e8f0; --muted: #6b6b80; --accent: #00d4aa; --danger: #ff4757; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--fg); margin: 0; min-height: 100vh; }
+        .max-w-2xl { max-width: 28rem; margin: 2rem auto; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; }
+        .code { background: #1e293b; color: #a5f3fc; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: monospace; font-size: 0.875rem; }
+        .btn { padding: 0.5rem 1rem; border-radius: 6px; border: none; cursor: pointer; font-weight: 500; }
+        .btn-primary { background: var(--accent); color: #0a0a0f; }
+        .back-link { color: var(--muted); text-decoration: none; font-size: 0.875rem; }
+    </style>
+</head>
+<body>
+    <div class="max-w-2xl mx-auto">
+        <div class="card">
+            <h2 class="text-2xl font-bold mb-6">OpenCode — как подключить ключ</h2>
+            <p class="text-muted mb-6">После получения ключа из админ-панели выполните следующие шаги:</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <p class="font-medium">1. Скопируйте ключ</p>
+                    <p class="code" id="key-display">tm_live_abcd1234efgh5678ijkl</p>
+                    <button onclick="navigator.clipboard.writeText(document.getElementById('key-display').textContent)" class="btn btn-primary ml-2">Копировать</button>
+                </div>
+                
+                <div>
+                    <p class="font-medium">2. Настройте OpenCode</p>
+                    <p>Добавьте следующие переменные окружения или настройте в конфиге OpenCode:</p>
+                    <pre class="code mt-2">
+OPENCODE_API_BASE_URL=https://ВАШ-ДОМЕН/v1
+OPENCODE_API_KEY=tm_live_abcd1234efgh5678ijkl
+                    </pre>
+                </div>
+                
+                <div>
+                    <p class="font-medium">3. Проверка</p>
+                    <p>Запустите OpenCode и отправьте тестовый запрос. Ключ будет активен в течение указанного срока (7 дней по умолчанию).</p>
+                </div>
+                
+                <div>
+                    <p class="font-medium">4. Управление</p>
+                    <p>Срок действия ключа истекет автоматически. Для продления обращайтесь в админ-панель.</p>
+                </div>
+            </div>
+            
+            <div class="mt-6 pt-4 border-t text-muted">
+                <p>Для поддержки обращайтесь: <a href="https://play-rock.ru" target="_blank">play-rock.ru</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

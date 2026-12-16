@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТехноРоутер - Дашборд</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.5"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg-secondary: #12121a;
+            --card: #1a1a24;
+            --border: #2a2a3a;
+            --fg: #e8e8f0;
+            --muted: #6b6b80;
+            --accent: #00d4aa;
+            --danger: #ff4757;
+            --warning: #ffa502;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            margin: 0;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 260px;
+            background: var(--bg-secondary);
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+        .sidebar a {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin: 0.25rem 0;
+            display: block;
+            transition: background 0.2s;
+        }
+        .sidebar a:hover {
+            background: var(--card);
+            color: var(--fg);
+        }
+        .sidebar a.active {
+            background: var(--card);
+            color: var(--fg);
+        }
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            color: var(--muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+        .status-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .status-active { background: #22c55e; color: white; }
+        .status-expired { background: #ff4757; color: white; }
+        .status-exhausted { background: #f6e05e; color: #111827; }
+        .status-revoked { background: #64748b; color: white; }
+        .action-btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .action-btn:hover { opacity: 0.8; }
+        .btn-revoke { background: #fee2e2; color: #dc2626; }
+        .btn-extend { background: #d1fae5; color: #059669; }
+        .btn-details { background: #e2e8f0; color: #1e293b; }
+        .warning-badge {
+            background: #f59e0b;
+            color: white;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="sidebar">
+        <h2 class="text-lg font-bold mb-6">ТехноРоутер</h2>
+        <a href="/admin" class="{{ 'active' if request.path == '/admin' else '' }}">Дашборд</a>
+        <a href="/admin/keys" class="{{ 'active' if '/admin/keys' in request.path else '' }}">Ключи</a>
+        <a href="/admin/notifications" class="{{ 'active' if '/admin/notifications' in request.path else '' }}">Напоминания</a>
+    </div>
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
